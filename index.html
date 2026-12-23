@@ -1,326 +1,294 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>山河行记 · 风景图鉴 | 首页</title>
-  <meta name="description" content="山河行记——一卷关于山川、湖海、林野与城郭的风景图鉴，收录沿途的山河与光影。">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2316262b'/><path d='M18 70L40 36l13 19 9-11 20 26z' fill='none' stroke='%23c39456' stroke-width='5' stroke-linejoin='round'/></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/index.css"><!-- 首页专属样式 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZHAI XIWEN — STAY CURIOUS</title>
+<meta name="description" content="翟希文的个人档案：信息安全、前端开发、摄影、游戏与旅行。在代码与光影之间，保持好奇。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-<body data-page="index">
+<body class="theme-dark">
 
-  <!-- ==========================================================
-       顶部导航
-       ========================================================== -->
-  <header class="nav" id="nav">
-    <div class="nav-inner">
-      <a class="brand" href="index.html" aria-label="山河行记 首页">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M2 19l7-11 4.5 6.5L16.5 10 22 19z"></path>
-            <circle cx="17.5" cy="5.5" r="2"></circle>
-          </svg>
-        </span>
-        <span class="brand-text"><b>山河行记</b><span>LANDSCAPES JOURNAL</span></span>
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="展开导航菜单" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links" id="navLinks" aria-label="主导航">
-        <a href="index.html" data-nav="index">首页</a>
-        <a href="page-2.html" data-nav="page-2">山川</a>
-        <a href="page-3.html" data-nav="page-3">湖海</a>
-        <a href="page-4.html" data-nav="page-4">林野</a>
-        <a href="page-5.html" data-nav="page-5">城郭</a>
-        <a href="#about" data-nav="about">关于图鉴</a>
-      </nav>
+<!-- ══ 加载屏 ══ -->
+<div class="loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-brand">Z<span>X</span></div>
+    <div class="loader-title">STAY CURIOUS<span>.</span></div>
+    <div class="loader-track"><span id="loaderFill"></span></div>
+    <div class="loader-bottom">
+      <span>翟希文的个人档案</span>
+      <span id="loaderNum">00</span>
     </div>
-  </header>
+  </div>
+</div>
 
-  <main>
+<!-- ══ 自定义光标 ══ -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"><span class="cursor-label" id="cursorLabel"></span></div>
 
-    <!-- ================= 04 首屏 ================= -->
-    <section class="hero" id="hero">
-      <div class="hero-media" id="heroMedia">
-        <img src="../img/hero.jpg" alt="日出时分的雪山与云海">
+<!-- ══ 背景 ══ -->
+<canvas id="bgCanvas"></canvas>
+<div class="grain"></div>
+
+<!-- ══ 顶栏 ══ -->
+<header class="topbar">
+  <a class="brand" href="#" data-goto="0" data-cursor="link">
+    <span class="brand-mark">Z<span>.</span></span>
+    <span class="brand-name">ZHAI XIWEN</span>
+  </a>
+  <div class="topbar-mid">PERSONAL ARCHIVE <span class="top-dot">·</span> MMXXVI</div>
+  <button class="topbar-cta" data-goto="5" data-cursor="link">Let's Talk <span>↗</span></button>
+</header>
+
+<!-- ══ 侧边章节导航 ══ -->
+<nav class="side-nav" aria-label="章节导航">
+  <button class="side-item active" data-goto="0" data-cursor="link"><span class="side-num">1</span><span class="side-name">序章</span><span class="side-line"></span></button>
+  <button class="side-item" data-goto="1" data-cursor="link"><span class="side-num">2</span><span class="side-name">关于</span><span class="side-line"></span></button>
+  <button class="side-item" data-goto="2" data-cursor="link"><span class="side-num">3</span><span class="side-name">领域</span><span class="side-line"></span></button>
+  <button class="side-item" data-goto="3" data-cursor="link"><span class="side-num">4</span><span class="side-name">作品</span><span class="side-line"></span></button>
+  <button class="side-item" data-goto="4" data-cursor="link"><span class="side-num">5</span><span class="side-name">随笔</span><span class="side-line"></span></button>
+  <button class="side-item" data-goto="5" data-cursor="link"><span class="side-num">6</span><span class="side-name">联系</span><span class="side-line"></span></button>
+</nav>
+
+<!-- ══ 章节进度 ══ -->
+<div class="ch-progress"><span id="chProgressFill"></span></div>
+
+<!-- ══ 章节容器 ══ -->
+<main class="chapters" id="chapters">
+
+  <!-- ── 01 序章（深色） ── -->
+  <section class="chapter active section-dark" id="ch-0" data-index="0" data-theme="dark">
+    <div class="ch-bg-image"><img src="img/dusk.jpg" alt="黄昏操场"></div>
+    <div class="ch-bg-shade"></div>
+    <div class="ch-inner hero-inner">
+      <div class="hero-top reveal">
+        <span>PERSONAL ARCHIVE <i>—</i> ZHENGZHOU, CHINA</span>
+        <span>SCROLL / 1—6</span>
       </div>
-      <div class="hero-inner">
-        <div class="wrap hero-content">
-          <p class="hero-kicker"><i></i>A JOURNEY THROUGH LANDSCAPES · 2026</p>
-          <h1 class="hero-title">山河行记</h1>
-          <p class="hero-title-en">A Journal of Mountains &amp; Waters</p>
-          <div class="hero-line"></div>
-          <p class="hero-lead">把一路见过的风景，<br>写成一卷可以慢慢翻的图鉴。</p>
-          <p class="hero-sub">从雪线之上的山川，到晨雾里的湖泊、林间与古老的城郭——这里收录一路见过的风景，与它们最值得被看见的时刻。</p>
-          <div class="hero-actions">
-            <a class="btn btn-gold" href="#collection">开启风景之旅 <span class="arrow">→</span></a>
-            <a class="btn btn-outline" href="#team">本册目录 <span class="arrow">↗</span></a>
+      <div class="hero-center">
+        <h1 class="hero-title">
+          <span class="hero-line"><span>STAY</span></span>
+          <span class="hero-line"><span><em>CURIOUS</em><b class="red-dot">.</b></span></span>
+        </h1>
+        <div class="hero-info reveal">
+          <p class="hero-desc">在代码与光影之间，<br>记录一个普通人的好奇心。</p>
+          <div class="hero-tags">
+            <span class="tag" data-cursor="link">信息安全</span>
+            <span class="tag" data-cursor="link">前端开发</span>
+            <span class="tag" data-cursor="link">摄影</span>
+            <span class="tag" data-cursor="link">游戏</span>
+            <span class="tag" data-cursor="link">旅行</span>
           </div>
         </div>
       </div>
-      <div class="hero-side" aria-hidden="true">
-        <span class="place">雪 山 云 海</span>
-        <span class="coord">SUNRISE · ABOVE THE CLOUDS</span>
-        <span class="rule"></span>
-      </div>
-      <p class="hero-page-num" aria-hidden="true"><b>01</b> / 05</p>
-      <a class="hero-scroll" href="#about" aria-label="向下滚动">
-        <span class="mouse"><i></i></span>
-        <span>SCROLL</span>
-      </a>
-    </section>
-
-    <!-- ================= 05 关于图鉴 ================= -->
-    <section class="section intro reveal" id="about">
-      <div class="wrap intro-layout">
-        <div class="intro-body">
-          <p class="eyebrow">About the journal · 关于图鉴</p>
-          <h2 class="section-title">把山河收进<em>一卷图鉴</em></h2>
-          <p>这不是一份景点清单，而是一份可以读很久的风景记录：有山的轮廓、水的呼吸、林间的光，也有人在山河之间留下的痕迹。</p>
-          <p>我们按地貌与气息，把沿途所见分为山川、湖海、林野与城郭四章。每章独立成篇，也彼此相连；你可以从任意一章开始，或顺着编号慢慢翻下去。</p>
-          <p class="intro-sign">山河行记 · <b>风景图鉴 第一卷</b> · 持续收录中</p>
-        </div>
-        <div class="stat-grid" aria-label="图鉴数据">
-          <div class="stat-item">
-            <div class="stat-num"><span class="counter" data-target="5">0</span><span class="unit">章</span></div>
-            <p class="stat-label">章节目录</p>
-            <p class="stat-note">从序章到城郭</p>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num"><span class="counter" data-target="4">0</span><span class="unit">类</span></div>
-            <p class="stat-label">地貌主题</p>
-            <p class="stat-note">山川 · 湖海 · 林野 · 城郭</p>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num"><span class="counter" data-target="10">0</span><span class="unit">帧</span></div>
-            <p class="stat-label">沿途影像</p>
-            <p class="stat-note">晨雾、星夜与日出</p>
-          </div>
-          <div class="stat-item">
-            <div class="stat-num"><span class="counter" data-target="1">0</span><span class="unit">册</span></div>
-            <p class="stat-label">风景图鉴</p>
-            <p class="stat-note">一卷可以慢慢翻的山河</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 06 风景图鉴 ================= -->
-    <section class="section collection reveal" id="collection">
-      <div class="wrap">
-        <div class="collection-head">
-          <div>
-            <p class="eyebrow">The collection · 风景图鉴</p>
-            <h2 class="section-title">四个主题，<em>四段旅程</em></h2>
-            <p class="section-desc">点击任意一章，走进一处风景。从雪线到海岸，从林间到古老的城郭，每一章都是一段完整的旅程。</p>
-          </div>
-          <p class="head-index">02 — 05 / 05</p>
-        </div>
-
-        <div class="card-grid">
-
-          <a class="scene-card" href="page-2.html">
-            <img src="../img/mountain.jpg" alt="雪山与山脊" loading="lazy">
-            <div class="scene-top">
-              <span class="scene-num">02</span>
-              <span class="scene-status">雪线之上</span>
-            </div>
-            <div class="scene-bottom">
-              <h3 class="scene-name">山川</h3>
-              <p class="scene-en">Mountains</p>
-              <p class="scene-desc">雪线、山脊与云海，记录大地隆起的姿态。</p>
-              <span class="scene-enter">进入章节 <span class="arrow">→</span></span>
-            </div>
-          </a>
-
-          <a class="scene-card" href="page-3.html">
-            <img src="../img/water.jpg" alt="湖泊与远山" loading="lazy">
-            <div class="scene-top">
-              <span class="scene-num">03</span>
-              <span class="scene-status">水的形状</span>
-            </div>
-            <div class="scene-bottom">
-              <h3 class="scene-name">湖海</h3>
-              <p class="scene-en">Waters</p>
-              <p class="scene-desc">从高山湖泊到辽阔海岸，看水的千万种形状。</p>
-              <span class="scene-enter">进入章节 <span class="arrow">→</span></span>
-            </div>
-          </a>
-
-          <a class="scene-card" href="page-4.html">
-            <img src="../img/forest.jpg" alt="阳光洒进森林" loading="lazy">
-            <div class="scene-top">
-              <span class="scene-num">04</span>
-              <span class="scene-status">林间光影</span>
-            </div>
-            <div class="scene-bottom">
-              <h3 class="scene-name">林野</h3>
-              <p class="scene-en">Forests &amp; Fields</p>
-              <p class="scene-desc">林间的光、草野的风，最安静的那部分风景。</p>
-              <span class="scene-enter">进入章节 <span class="arrow">→</span></span>
-            </div>
-          </a>
-
-          <a class="scene-card" href="page-5.html">
-            <img src="../img/town.jpg" alt="秋日长城与山峦" loading="lazy">
-            <div class="scene-top">
-              <span class="scene-num">05</span>
-              <span class="scene-status">山河与岁月</span>
-            </div>
-            <div class="scene-bottom">
-              <h3 class="scene-name">城郭</h3>
-              <p class="scene-en">Heritage</p>
-              <p class="scene-desc">山河之间，人与岁月共同留下的风景。</p>
-              <span class="scene-enter">进入章节 <span class="arrow">→</span></span>
-            </div>
-          </a>
-
-        </div>
-
-        <div class="collection-foot">
-          <p><span class="dot"></span>四个主题章节按地貌与气息划分，可任选一章开始阅读。</p>
-          <p class="latin">Five chapters, one journey.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 07 沿途拾景 ================= -->
-    <section class="section gallery reveal" id="gallery">
-      <div class="wrap">
-        <div class="section-head center">
-          <p class="eyebrow center">Moments · 沿途拾景</p>
-          <h2 class="section-title">风景总在<em>不经意处</em></h2>
-          <p class="section-desc">几帧沿途遇见的瞬间，留在这册图鉴的扉页。</p>
-        </div>
-        <div class="gallery-grid">
-          <figure class="g-item">
-            <img src="../img/g1.jpg" alt="晨雾中的山峦" loading="lazy">
-            <figcaption class="g-cap"><b>雾起时</b><span>MORNING MIST</span></figcaption>
-          </figure>
-          <figure class="g-item">
-            <img src="../img/g2.jpg" alt="星空下的雪山" loading="lazy">
-            <figcaption class="g-cap"><b>星夜</b><span>STARRY NIGHT</span></figcaption>
-          </figure>
-          <figure class="g-item">
-            <img src="../img/g3.jpg" alt="林间瀑布" loading="lazy">
-            <figcaption class="g-cap"><b>林间水声</b><span>WATERFALL</span></figcaption>
-          </figure>
-          <figure class="g-item">
-            <img src="../img/g4.jpg" alt="田野日出" loading="lazy">
-            <figcaption class="g-cap"><b>日出</b><span>FIRST LIGHT</span></figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 08 本册目录 ================= -->
-    <section class="section team reveal" id="team">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Contents · 本册目录</p>
-          <h2 class="section-title">五卷山河，<em>从任意一页开始</em></h2>
-          <p class="section-desc">按地貌与气息分为五章，每章独立成篇，也彼此相连。选一处想看的风景，慢慢读下去。</p>
-        </div>
-        <div class="team-grid">
-          <a class="member" href="index.html">
-            <div class="member-top"><span class="member-id">01</span><span class="member-avatar">序</span></div>
-            <p class="member-page">序章 · 总览</p>
-            <p class="member-role">山河行记 / 风景图鉴</p>
-            <p class="member-state"><i></i>阅读全文 →</p>
-          </a>
-          <a class="member" href="page-2.html">
-            <div class="member-top"><span class="member-id">02</span><span class="member-avatar">山</span></div>
-            <p class="member-page">山川篇</p>
-            <p class="member-role">MOUNTAINS · 雪线之上</p>
-            <p class="member-state"><i></i>阅读全文 →</p>
-          </a>
-          <a class="member" href="page-3.html">
-            <div class="member-top"><span class="member-id">03</span><span class="member-avatar">水</span></div>
-            <p class="member-page">湖海篇</p>
-            <p class="member-role">WATERS · 水的形状</p>
-            <p class="member-state"><i></i>阅读全文 →</p>
-          </a>
-          <a class="member" href="page-4.html">
-            <div class="member-top"><span class="member-id">04</span><span class="member-avatar">林</span></div>
-            <p class="member-page">林野篇</p>
-            <p class="member-role">FORESTS · 林间光影</p>
-            <p class="member-state"><i></i>阅读全文 →</p>
-          </a>
-          <a class="member" href="page-5.html">
-            <div class="member-top"><span class="member-id">05</span><span class="member-avatar">城</span></div>
-            <p class="member-page">城郭篇</p>
-            <p class="member-role">HERITAGE · 山河与岁月</p>
-            <p class="member-state"><i></i>阅读全文 →</p>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 09 结尾横幅 ================= -->
-    <section class="cta">
-      <div class="cta-media"><img src="../img/band.jpg" alt="开阔的山谷风景" loading="lazy"></div>
-      <div class="wrap">
-        <div class="cta-inner">
-          <p class="eyebrow">To be continued · 未完待续</p>
-          <h2 class="cta-title">风景还在路上，<br>愿你也走进其中。</h2>
-          <p class="cta-desc">从任意一章开始，慢慢翻过这卷山河。</p>
-          <div class="cta-actions">
-            <a class="btn btn-gold" href="#collection">浏览图鉴 <span class="arrow">→</span></a>
-            <a class="btn btn-outline" href="page-2.html">从山川篇开始 <span class="arrow">↗</span></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ================= 页脚 ================= -->
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a class="brand" href="index.html">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M2 19l7-11 4.5 6.5L16.5 10 22 19z"></path><circle cx="17.5" cy="5.5" r="2"></circle>
-              </svg>
-            </span>
-            <span class="brand-text"><b>山河行记</b><span>LANDSCAPES JOURNAL</span></span>
-          </a>
-          <p>一卷关于山川、湖海、林野与城郭的风景图鉴，收录沿途的山河与光影。</p>
-        </div>
-        <div>
-          <h4>章节目录</h4>
-          <ul class="footer-links">
-            <li><span>01</span><a href="index.html">首页 · 总览</a></li>
-            <li><span>02</span><a href="page-2.html">山川篇</a></li>
-            <li><span>03</span><a href="page-3.html">湖海篇</a></li>
-            <li><span>04</span><a href="page-4.html">林野篇</a></li>
-            <li><span>05</span><a href="page-5.html">城郭篇</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4>本站导览</h4>
-          <ul class="footer-links">
-            <li><a href="#about">关于图鉴</a></li>
-            <li><a href="#collection">风景图鉴</a></li>
-            <li><a href="#gallery">沿途拾景</a></li>
-            <li><a href="#team">本册目录</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; <span id="year">2026</span> 山河行记 · 风景图鉴</p>
-        <p class="latin">Five chapters, one journey.</p>
+      <div class="hero-foot reveal">
+        <button class="enter-btn" data-goto="1" data-cursor="link">进入档案 <span>→</span></button>
+        <div class="scroll-hint"><span class="sh-line"></span><span>SCROLL</span></div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
-  <script src="../js/index.js"></script><!-- 首页专属脚本 -->
+  <!-- ── 02 关于（浅色） ── -->
+  <section class="chapter section-light" id="ch-1" data-index="1" data-theme="light">
+    <div class="ch-inner about-inner">
+      <div class="ch-head reveal">
+        <span class="ch-index">1 <i></i> ABOUT ME</span>
+        <h2 class="ch-title">一个还在<span class="serif-em">迷茫</span>的人<b class="red-dot">.</b></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="about-lead">你好，我是翟希文。<br>信息安全技术应用专业 2025 级学生，现任班级团支书。</p>
+          <p>在团务工作里，我学会把复杂的事情安排得井井有条——统筹班级事务、策划主题团课与活动，在一次次协调中磨出执行力与沟通力。</p>
+          <p>在代码编辑器前，我习惯把每一行写得干净、严谨，注重规范，也享受细节被打磨到位的那一刻。我关心密码与网络，也关心一张照片里的光线。</p>
+          <blockquote class="about-quote"><span>“</span>始终对计算机领域新技术保持探索热情。</blockquote>
+          <div class="about-stats">
+            <div class="stat"><span class="stat-num" data-count="6">0</span><span class="stat-label">兴趣领域</span></div>
+            <div class="stat"><span class="stat-num" data-count="4">0</span><span class="stat-label">生活记录</span></div>
+            <div class="stat"><span class="stat-num" data-count="1">0</span><span class="stat-label">在读专业</span></div>
+            <div class="stat"><span class="stat-num">∞</span><span class="stat-label">好奇心</span></div>
+          </div>
+        </div>
+        <div class="about-visual reveal">
+          <div class="identity-card">
+            <img src="img/avatar.jpg" alt="翟希文" class="id-photo">
+            <span class="id-corner id-tl">ARCHIVE / 02</span>
+            <span class="id-corner id-tr">ZHAI·XIWEN</span>
+            <span class="portrait-tag">ZHAI XIWEN <small>信息安全技术应用 · 2025</small></span>
+          </div>
+          <div class="about-side-note"><span>↗</span> 郑州 · 中国</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 03 领域（深色） ── -->
+  <section class="chapter section-dark" id="ch-2" data-index="2" data-theme="dark">
+    <div class="ch-inner fields-inner">
+      <div class="ch-head reveal">
+        <span class="ch-index">2 <i></i> DISCIPLINES</span>
+        <h2 class="ch-title">我<span class="serif-em">痴迷</span>的事<b class="red-dot">.</b></h2>
+        <p class="ch-sub">六项长期的投入，点击查看详情。</p>
+      </div>
+      <div class="fields-list" id="fieldsList">
+        <button class="field-row reveal" data-field="0" data-cursor="view">
+          <span class="field-num">1</span>
+          <span class="field-name">信息安全<small>Information Security</small></span>
+          <span class="field-desc">密码学 · 网络攻防 · 系统安全</span>
+          <span class="field-bar"><i style="--w:75%"></i></span>
+          <span class="field-pct">75%</span>
+          <span class="field-arrow">↗</span>
+        </button>
+        <button class="field-row reveal" data-field="1" data-cursor="view">
+          <span class="field-num">2</span>
+          <span class="field-name">前端开发<small>Frontend Development</small></span>
+          <span class="field-desc">HTML · CSS · JavaScript · 交互设计</span>
+          <span class="field-bar"><i style="--w:80%"></i></span>
+          <span class="field-pct">80%</span>
+          <span class="field-arrow">↗</span>
+        </button>
+        <button class="field-row reveal" data-field="2" data-cursor="view">
+          <span class="field-num">3</span>
+          <span class="field-name">摄影<small>Photography</small></span>
+          <span class="field-desc">风光 · 人文 · 街头 · 日常记录</span>
+          <span class="field-bar"><i style="--w:65%"></i></span>
+          <span class="field-pct">65%</span>
+          <span class="field-arrow">↗</span>
+        </button>
+        <button class="field-row reveal" data-field="3" data-cursor="view">
+          <span class="field-num">4</span>
+          <span class="field-name">竞技游戏<small>Competitive Gaming</small></span>
+          <span class="field-desc">战术射击 · 团队协作 · 策略博弈</span>
+          <span class="field-bar"><i style="--w:85%"></i></span>
+          <span class="field-pct">85%</span>
+          <span class="field-arrow">↗</span>
+        </button>
+        <button class="field-row reveal" data-field="4" data-cursor="view">
+          <span class="field-num">5</span>
+          <span class="field-name">旅行<small>Travel & Exploration</small></span>
+          <span class="field-desc">城市漫游 · 自然风光 · 文化体验</span>
+          <span class="field-bar"><i style="--w:60%"></i></span>
+          <span class="field-pct">60%</span>
+          <span class="field-arrow">↗</span>
+        </button>
+        <button class="field-row reveal" data-field="5" data-cursor="view">
+          <span class="field-num">6</span>
+          <span class="field-name">阅读<small>Technical Reading</small></span>
+          <span class="field-desc">技术书籍 · 计算机思维 · 非虚构</span>
+          <span class="field-bar"><i style="--w:70%"></i></span>
+          <span class="field-pct">70%</span>
+          <span class="field-arrow">↗</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 04 作品（浅色） ── -->
+  <section class="chapter section-light" id="ch-3" data-index="3" data-theme="light">
+    <div class="ch-inner works-inner">
+      <div class="ch-head reveal">
+        <span class="ch-index">3 <i></i> SELECTED FRAMES</span>
+        <h2 class="ch-title">一些<span class="serif-em">瞬间</span><b class="red-dot">.</b></h2>
+        <p class="ch-sub">四张随手记录，点击放大查看。</p>
+      </div>
+      <div class="works-grid">
+        <button class="work-card reveal" data-work="0" data-cursor="view">
+          <div class="work-img"><img src="img/dusk.jpg" alt="黄昏操场"><span class="work-zoom">↗</span></div>
+          <div class="work-cap"><span>1 / LANDSCAPE</span><h3>黄昏操场 <em>Dusk on Campus</em></h3></div>
+        </button>
+        <button class="work-card reveal" data-work="1" data-cursor="view">
+          <div class="work-img"><img src="img/code.jpg" alt="机房代码"><span class="work-zoom">↗</span></div>
+          <div class="work-cap"><span>2 / CODE</span><h3>机房时刻 <em>Terminal Hours</em></h3></div>
+        </button>
+        <button class="work-card reveal" data-work="2" data-cursor="view">
+          <div class="work-img"><img src="img/game.jpg" alt="游戏仓库"><span class="work-zoom">↗</span></div>
+          <div class="work-cap"><span>3 / GAME</span><h3>战术仓库 <em>Loadout</em></h3></div>
+        </button>
+        <button class="work-card reveal" data-work="3" data-cursor="view">
+          <div class="work-img"><img src="img/library.png" alt="图书馆"><span class="work-zoom">↗</span></div>
+          <div class="work-cap"><span>4 / READING</span><h3>安静书架 <em>Quiet Stacks</em></h3></div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 05 随笔（浅色） ── -->
+  <section class="chapter section-light" id="ch-4" data-index="4" data-theme="light">
+    <div class="ch-inner notes-inner">
+      <div class="ch-head reveal">
+        <span class="ch-index">4 <i></i> JOURNAL</span>
+        <h2 class="ch-title">字里<span class="serif-em">行间</span><b class="red-dot">.</b></h2>
+        <p class="ch-sub">一些尚未写完的想法，持续更新中。</p>
+      </div>
+      <div class="notes-list">
+        <button class="note-row reveal" data-note="0" data-cursor="read">
+          <span class="note-date">2026.06.18</span>
+          <span class="note-title">在终端里看见光</span>
+          <span class="note-desc">关于第一次写出完整程序时的感受</span>
+          <span class="note-arrow">→</span>
+        </button>
+        <button class="note-row reveal" data-note="1" data-cursor="read">
+          <span class="note-date">2026.05.02</span>
+          <span class="note-title">黄昏操场的十分钟</span>
+          <span class="note-desc">关于放慢脚步与那些转瞬即逝的金色</span>
+          <span class="note-arrow">→</span>
+        </button>
+        <button class="note-row reveal" data-note="2" data-cursor="read">
+          <span class="note-date">2026.03.14</span>
+          <span class="note-title">为什么我们痴迷游戏</span>
+          <span class="note-desc">关于游戏叙事、选择与虚拟世界的投入感</span>
+          <span class="note-arrow">→</span>
+        </button>
+      </div>
+      <div class="notes-foot reveal"><span>✳</span> 更多文字正在整理中。</div>
+    </div>
+  </section>
+
+  <!-- ── 06 联系（深色） ── -->
+  <section class="chapter section-dark" id="ch-5" data-index="5" data-theme="dark">
+    <div class="ch-inner contact-inner">
+      <div class="contact-left">
+        <div class="ch-head reveal">
+          <span class="ch-index">5 <i></i> GET IN TOUCH</span>
+          <h2 class="contact-title">LET'S<br><em>TALK</em><b class="red-dot">.</b></h2>
+        </div>
+        <p class="contact-desc reveal">无论是技术交流、摄影合作，还是只想聊聊游戏与旅行——欢迎来信。</p>
+        <a href="mailto:3279688107@qq.com" class="contact-email reveal" data-cursor="link">
+          <span>3279688107@qq.com</span><span class="email-arrow">↗</span>
+        </a>
+        <div class="contact-links reveal">
+          <button id="copyEmail" data-cursor="link">复制邮箱 <span>⧉</span></button>
+          <a href="https://www.haou.edu.cn/" target="_blank" rel="noopener" data-cursor="link">郑州信息科技职业学院 <span>↗</span></a>
+        </div>
+      </div>
+      <div class="contact-right reveal">
+        <div class="end-mark">∞</div>
+        <div class="end-label">POSSIBILITIES AHEAD</div>
+      </div>
+      <footer class="ch-footer">
+        <span>© 2026 翟希文</span>
+        <span class="footer-mid">STAY CURIOUS.</span>
+        <span>MADE WITH CARE &amp; CODE</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<!-- ══ 详情弹层 ══ -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="overlay-backdrop" data-close></div>
+  <div class="overlay-panel" id="overlayPanel" role="dialog" aria-modal="true">
+    <button class="overlay-close" data-close data-cursor="link" aria-label="关闭">✕</button>
+    <div class="overlay-content" id="overlayContent"></div>
+  </div>
+</div>
+
+<!-- ══ 提示 ══ -->
+<div class="toast" id="toast">已复制</div>
+
+<script src="main.js"></script>
 </body>
 </html>
